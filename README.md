@@ -1,4 +1,10 @@
+[![Fjell Client API · Python. Item operations over HTTP.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/python-client-api.jpg)](https://getfjell.com/client-api.html?language=python)
+
+[Field guide](https://getfjell.com/client-api.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-client-api) · [Connections](https://getfjell.com/architecture.html?language=python#part-client-api) · [Playbook](https://github.com/fjellgrunn/python-client-api/blob/62aed8f16879e490c31690ef43a61b5baca04846/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell client-api for Python
+
+> Call an Item service from a client. Trace the full key into the request and make sure a failed write cannot be mistaken for success.
 
 **Source preview · Python 3.11+ · Apache-2.0**
 
