@@ -1,14 +1,26 @@
-[![Fjell Client API · Python. Item operations over HTTP.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/python-client-api.jpg)](https://getfjell.com/client-api.html?language=python)
+# fjell-client-api · Python
 
-[Field guide](https://getfjell.com/client-api.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-client-api) · [Connections](https://getfjell.com/architecture.html?language=python#part-client-api) · [Playbook](https://github.com/fjellgrunn/python-client-api/blob/62aed8f16879e490c31690ef43a61b5baca04846/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+Read an Item through a supplied GET transport and verify the complete key in the response. The host handles connection, authentication and timeouts.
 
-# Fjell client-api for Python
+[Source preview 0.1.0a1](https://github.com/fjellgrunn/python-client-api/tree/62aed8f16879e490c31690ef43a61b5baca04846) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-> Call an Item service from a client. Trace the full key into the request and make sure a failed write cannot be mistaken for success.
+## Read a contained record
 
-**Source preview · Python 3.11+ · Apache-2.0**
+Start with a key for account `A` and entry `0`. Send the request along the root-first route. Verify both the returned ID type and its parent locations. Treat an absent record, a wrong key and a transport failure as separate outcomes.
 
-A small scoped GET client that verifies the full key on every successful response.
+**Public API** · `Client`
+
+## Install in an application
+
+Use Python 3.11 or later with Git. Run this in a virtual environment.
+
+```sh
+python -m pip install 'fjell-client-api @ git+https://github.com/fjellgrunn/python-client-api@62aed8f16879e490c31690ef43a61b5baca04846'
+```
+
+[API reference](https://getfjell.com/client-api.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-client-api) · [Dependencies](https://getfjell.com/architecture.html?language=python#part-client-api)
+
+## Implementation details
 
 Build a client from a registered Route and a transport callback. The callback
 must issue an authenticated GET against an approved origin with appropriate deadlines,
@@ -31,7 +43,7 @@ Use `Client(route, send).get(key)`. A transport can also be an in-process
 ## Component boundary
 
 - Python distribution `fjell-client-api` exposes `fjell_client_api`. See the [implementation](src/fjell_client_api/__init__.py) and [contract tests](tests).
-- Related Fjell dependencies in this language — [types](https://github.com/fjellgrunn/python-types) · [core](https://github.com/fjellgrunn/python-core) · [http-api](https://github.com/fjellgrunn/python-http-api) · [validation](https://github.com/fjellgrunn/python-validation)
+- Related libraries · [types](https://github.com/fjellgrunn/python-types) · [core](https://github.com/fjellgrunn/python-core) · [http-api](https://github.com/fjellgrunn/python-http-api) · [validation](https://github.com/fjellgrunn/python-validation)
 - The [component guide](https://getfjell.com/client-api.html) compares roles across languages. The [Python integration repository](https://github.com/fjellgrunn/python) assembles the components.
 - Use the checkout with Git available. Source dependencies, when present, use reviewed Git revisions. This preview has no package-registry release.
 
